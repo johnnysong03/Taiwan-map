@@ -1,0 +1,22 @@
+/* 臺灣風能與建物地圖（taiwan-wind.html）專用樣式 */
+#gwabox,#livebox,#bldbox{border:1px solid var(--rule);padding:6px 8px}
+#windset .qhead{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14.5px}
+#windset .qhead .sw{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+#windset .qhead .count{margin-left:auto}
+#windset [id$="panel"]{margin:6px 0 4px 20px;display:flex;flex-direction:column;gap:5px}
+#windset [id$="panel"][hidden]{display:none}
+#windset .fdmode{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+#windset .fdmode label{display:flex;align-items:center;gap:4px;cursor:pointer}
+#windset .qleg,.uileg .qleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);align-items:center}
+#windset .qleg .lt{flex-basis:100%;font-weight:500;color:var(--ink)}
+#windset .qleg i,.uileg .qleg i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+#bldleg{margin-top:6px}
+#windset .wop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+#windset .wop input{flex:1}
+#windset .linkbtn{align-self:flex-start}
+.wdi{background:none;border:0}
+.wdi svg{display:block;overflow:visible;filter:drop-shadow(0 0 1px rgba(0,0,0,.35))}
+.windcvs{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .2s}
+.gwaimg{image-rendering:auto}
+@media (max-width:760px){ #windset .qhead{padding:5px 0} }
+.titleblock .switch+.switch{margin-left:14px}
