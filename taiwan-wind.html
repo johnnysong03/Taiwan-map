@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>臺灣風能與建物地圖</title>
+<meta name="description" content="臺灣風能資源（100 m 年平均風速、風功率密度）、氣象署測站即時風向風速與風場流線、建物樓層。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="layers/wind.css">
+</head>
+<body data-app="wind" data-en-title="Taiwan Wind &amp; Buildings Map">
+<aside id="side">
+  <div class="titleblock">
+    <div class="titlerow"><h1 data-en="Taiwan Wind &amp; Buildings">臺灣風能與建物地圖</h1><button type="button" id="langbtn" class="langbtn">English</button></div>
+    <div class="sub" data-en="TAIWAN WIND &amp; BUILDINGS ATLAS · wind resource · live wind · building floors">TAIWAN WIND &amp; BUILDINGS ATLAS · 風能資源 · 即時風場 · 建物樓層</div>
+    <a class="switch" href="taiwan-geothermal.html" data-en="Taiwan Geothermal Map →">臺灣地熱地圖 →</a>
+    <a class="switch" href="taiwan-architecture.html" data-en="Taiwan Architecture Map →">臺灣建築地圖 →</a>
+  </div>
+  <div class="geopane">
+    <div class="controls" id="windset">
+      <div class="label" data-en="Wind resource (long-term mean)">風能資源（長期平均）</div>
+      <div id="gwabox"></div>
+      <div class="label wlabel" data-en="Live wind">即時風場</div>
+      <div id="livebox"></div>
+      <div class="label wlabel" data-en="Building height / floors">建物高度／樓層</div>
+      <div id="bldbox"></div>
+      <div class="ghint" data-en="Tick a layer to show it. Wind resource shows where the wind is strong on land and offshore (modelled long-term means); click the map for values. Live wind shows the latest hourly observations from CWA automatic weather stations, plus an optional animated flow. Building floors: Taipei permit outlines, OpenStreetMap tags (sparse in Taiwan) and NLSC footprints.">勾選要看的圖層。風能資源是模式推估的長期平均，可以看出陸域與近海哪裡風大，點地圖查數值。即時風場是氣象署自動氣象站最新一小時的觀測，另可開流線動畫。建物樓層有臺北市建築執照套繪、OpenStreetMap 標註（臺灣覆蓋率低）與國土測繪中心建物框。</div>
+    </div>
+  </div>
+  <div class="foot" data-en="Wind resource: Global Wind Atlas (DTU Wind, World Bank ESMAP; CC BY 4.0). Live wind: Central Weather Administration open data; gridded flow from Open-Meteo (CC BY 4.0). Buildings: Taipei City Construction Management Office open data; © OpenStreetMap contributors (ODbL); NLSC building footprints. Base maps: National Land Surveying and Mapping Center. Full list: &lt;a href=&quot;sources.html&quot;&gt;Sources and references&lt;/a&gt;.">風能資源：Global Wind Atlas（丹麥科技大學 DTU Wind、世界銀行 ESMAP；CC BY 4.0）。即時風場：交通部中央氣象署開放資料；格點流線：Open-Meteo（CC BY 4.0）。建物：臺北市建築管理工程處開放資料；© OpenStreetMap 貢獻者（ODbL）；內政部國土測繪中心分棟建物框。底圖與圖資：內政部國土測繪中心。完整出處見<a href="sources.html">資料來源與參考文獻</a>。</div>
+</aside>
+
+<main id="mapwrap">
+  <div id="map"></div>
+  <div id="grain"></div>
+  <div id="neat"></div>
+
+  <section id="layers" aria-label="圖層">
+    <h2><span data-en="Layers">圖層</span> <button id="lmin" type="button" data-en="Collapse">收合</button></h2>
+    <fieldset id="toneset"><legend class="label" data-en="Style">色調</legend>
+      <div class="tones" id="tones"></div>
+      <div class="tonename" id="tonename"></div>
+    </fieldset>
+    <fieldset id="impset"><legend class="label" data-en="Import points">匯入點位</legend>
+      <label class="btn filebtn"><input type="file" id="impfile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" hidden><span data-en="Choose Excel / CSV file">選擇 Excel／CSV 檔</span></label>
+      <div class="src" data-en="Needs latitude/longitude or TWD97 X/Y columns.">需要有經緯度或 TWD97 X／Y 欄位。</div>
+      <div id="impcfg" hidden></div>
+      <div id="implist"></div>
+    </fieldset>
+    <fieldset id="markset"><legend class="label" data-en="My markers">我的標示</legend>
+      <button type="button" class="btn filebtn" id="markadd" data-en="Add a marker">新增標示</button>
+      <div class="src" id="markhint" data-en="Saved in this browser only. Export to keep a copy or move to another device.">只存在這個瀏覽器。要備份或換裝置請匯出。</div>
+      <div id="marklist"></div>
+      <div class="markbtns">
+        <button type="button" class="linkbtn" id="markkml" data-en="Export KML">匯出 KML</button>
+        <button type="button" class="linkbtn" id="markcsv" data-en="Export CSV">匯出 CSV</button>
+        <label class="linkbtn"><input type="file" id="markimp" accept=".kml,.kmz" hidden><span data-en="Import KML/KMZ">匯入 KML／KMZ</span></label>
+        <button type="button" class="linkbtn" id="markclear" data-en="Delete all">全部刪除</button>
+      </div>
+    </fieldset>
+    <fieldset id="bases"><legend class="label" data-en="Base map">底圖</legend></fieldset>
+    <fieldset id="roadset"><legend class="label" data-en="Roads">道路</legend>
+      <div class="src roadnote" data-en="Road emphasis works on the NLSC base maps only.">道路強調只用在國土測繪中心的底圖。</div>
+      <label for="roadop" data-en="Road line strength">道路線條濃淡</label>
+      <input id="roadop" type="range" min="0" max="1" step="0.05" value="0.3">
+    </fieldset>
+    <fieldset id="overs"><legend class="label" data-en="Overlays">疊加圖資</legend></fieldset>
+    
+    <div class="op">
+      <label for="opacity" class="label" style="display:block;margin-bottom:2px" data-en="Overlay opacity">疊加透明度</label>
+      <input id="opacity" type="range" min="0.2" max="1" step="0.05" value="0.85">
+    </div>
+  </section>
+
+  <div id="coord"><b>WGS84</b><span id="cw">—</span><br><b>TWD97</b><span id="ct">—</span></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<script src="navy-style.js"></script>
+<script src="wind/meta.js"></script>
+<script src="app.js"></script>
+<script src="layers/wind.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

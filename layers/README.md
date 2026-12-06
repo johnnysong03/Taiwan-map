@@ -26,3 +26,11 @@
 | 檔案 | 內容 |
 |---|---|
 | `layers/feeders.js` | 台電饋線（服務範圍、推估線路、變壓器） |
+| `layers/wind.js`、`layers/wind.css` | 臺灣風能與建物地圖（`taiwan-wind.html`，`APP==="wind"`）：風能資源、即時風場與流線、建物樓層 |
+
+## 臺灣風能與建物地圖（taiwan-wind.html）
+
+- 版面沿用地熱地圖（左側 `.geopane`、右側圖層面板），但 `app.js` 裡 `APP==="geo"` 的區塊都不會執行。
+- 載入順序：`wind/meta.js` → `app.js` → `layers/wind.js` → `ui.js`。
+- 資料檔：`wind/`（`tools/build_wind.py`，Global Wind Atlas 圖磚轉靜態檔）、`buildings/taipei.json`（`tools/build_buildings.py`，臺北市建築執照套繪圖）。
+- 勾選框 id：`gwaon`、`cwaon`、`flowon`、`bldtp`、`bldosm`、`bldx`；浮動圖例在 `ui.js` 的 SRC 清單加了 `#gwaleg`、`#cwaleg`、`#flowleg`、`#bldleg`。

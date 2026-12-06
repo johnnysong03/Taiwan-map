@@ -34,6 +34,7 @@ ST = {"ok": ("已查證", "Verified"), "partial": ("部分確認", "Partly verif
       "fail": ("無法存取／未能確認", "Not accessible / unconfirmed"), "user": ("使用者提供（無公開網址）", "User-supplied (no public URL)")}
 
 A, G, I, R = "建築地圖", "地熱地圖", "首頁", "地熱資源量評估頁"
+WM = "風能與建物地圖"
 
 SRC = []
 def S(cat, name, org, url="", date="", lic="", used="", status="ok", check="", fail="", suggest="", note="",
@@ -69,7 +70,7 @@ S("basemap", "AWS Terrain Tiles（Terrarium 高程圖磚）", "Mapzen（Linux Fo
 # ---------------- 圖層 ----------------
 for ids, nm, en, used, used_en in [
     ("LAND_OPENDATA、LANDSECT", "公有土地地籍圖、地段外圍圖（段籍圖）", "Public-land cadastre, land-section outlines", f"{A}、{G}：地籍圖層", "Both maps: cadastral overlays"),
-    ("BUILDX", "臺灣通用電子地圖加值分棟建物框", "Building footprints", f"{A}：分棟建物框", "Architecture map: building footprints"),
+    ("BUILDX", "臺灣通用電子地圖加值分棟建物框", "Building footprints", f"{A}：分棟建物框；{WM}：分棟建物框（全臺）", "Architecture and wind maps: building footprints"),
     ("LUIMAP", "國土利用現況調查成果圖", "Land-use survey map", f"{A}、{G}：國土利用現況圖層與點查分類；國際商港位置判讀", "Both maps: land-use layer and point lookup; port positions"),
     ("Village、TOWN", "村里界、鄉鎮區界", "Village and township boundaries", f"{A}：村里界；{G}：鄉鎮區界", "Village / township boundaries"),
     ("MOI_HILLSHADE、MOI_CONTOUR_2", "陰影圖、等高線圖（2010–2015）", "Hillshade, contours (2010–2015)", f"{G}：地形陰影、等高線", "Geothermal map: hillshade and contours"),
@@ -117,6 +118,24 @@ S("api", "OpenStreetMap 道路（Overpass API：overpass-api.de、overpass.kumi.
   "連線被重設／逾時（雲端環境）", "在一般網路用瀏覽器開卡車路線確認；程式已有三個備援端點",
   name_en="OpenStreetMap roads via Overpass API", org_en="OpenStreetMap contributors; public Overpass servers",
   used_en="Geothermal map: truck routes (Yilan, beta)")
+S("api", "中央氣象署開放資料平臺 自動氣象站-氣象觀測資料（O-A0001-001，逐時）", "交通部中央氣象署",
+  f"{DG}9176", "逐時更新；網站開啟圖層時即時查詢", GOV1, f"{WM}：測站即時風向風速、流線動畫備援", "ok",
+  "data.gov.tw API：資料集 9176「氣象觀測站-全測站逐時氣象資料」授權代碼 1；以該頁公開列出的共用授權碼查詢 O-A0001-001 回 HTTP 200、876 站、Access-Control-Allow-Origin: *",
+  note="網站預設使用 data.gov.tw 資料集頁面公開列出的共用授權碼（rdec-key-123-45678-011121314），不是私人金鑰；若失效，使用者可改存自己的授權碼。共用授權碼的使用量上限未能確認。",
+  name_en="CWA open data: automatic weather station observations (O-A0001-001, hourly)", org_en="Central Weather Administration (CWA)",
+  used_en="Wind map: live station wind, fallback for the flow animation")
+S("api", "Open-Meteo 預報 API（目前 10 m 風速、風向）", "Open-Meteo", "https://open-meteo.com/en/docs", "即時查詢",
+  "資料 CC BY 4.0；免費 API 限非商業使用（依官網說明）", f"{WM}：風場流線動畫（0.5° 網格）", "partial",
+  "api.open-meteo.com 回 HTTP 429「Daily API request limit exceeded」，回應帶 Access-Control-Allow-Origin: *；雲端環境的共用 IP 當天額度已用完，實際資料內容未能確認",
+  "HTTP 429（雲端環境共用 IP 超過每日額度）", "在一般網路開流線動畫確認；失敗時網站自動改用氣象署測站內插",
+  name_en="Open-Meteo forecast API (current 10 m wind)", org_en="Open-Meteo", used_en="Wind map: animated wind flow (0.5° grid)")
+S("api", "OpenStreetMap 建物樓層與高度（Overpass API：building:levels、height）",
+  "OpenStreetMap 貢獻者；Overpass API 各公開伺服器", "https://overpass-api.de/api/interpreter", "即時查詢",
+  "OpenStreetMap 資料採 ODbL 1.0", f"{WM}：OSM 建物樓層／高度", "partial",
+  "overpass-api.de 在雲端環境連線被中斷；overpass.kumi.systems、overpass.private.coffee 有回應且帶 CORS 標頭，但查詢時回伺服器端資料庫錯誤（No such file or directory）。臺灣建物的樓層標註覆蓋率未能確認",
+  "連線中斷（雲端環境）／鏡像站資料庫錯誤", "在一般網路用瀏覽器開圖層確認；圖層會顯示已載入建物中有標註的比例",
+  name_en="OpenStreetMap building floors and height via Overpass API", org_en="OpenStreetMap contributors; public Overpass servers",
+  used_en="Wind map: OSM building floors / height")
 S("api", "地熱探勘資訊平臺 開放資料 API（92 組圖層：地質圖、裂隙、線型、剖面、地化、地球物理等）", "經濟部地質調查及礦業管理中心",
   "https://geotex.geologycloud.tw/main/openapi", "2026-11-07 下載",
   "「地熱探勘資訊平臺資料供應要點」第一類資料可自由下載及利用（https://geotex.geologycloud.tw/main/informationSupply）",
@@ -126,6 +145,22 @@ S("api", "地熱探勘資訊平臺 開放資料 API（92 組圖層：地質圖�
   used_en="Geothermal map: geothermal layers")
 
 # ---------------- 資料集 ----------------
+dg("dataset", 151936, "臺北市建築執照套繪圖", "臺北市建築管理工程處", "SHP 檔名 taipei_1151005（2026-10-05 版）", f"{WM}：臺北市建物樓層",
+   "Wind map: Taipei building floors", "Taipei building permit outlines", "Taipei City Construction Management Office",
+   note="10,052 筆外框（轉檔後 10,051 筆），欄位 bud_floor 樓層、bud_const 構造、budatt_no 執照號；以民國 91 年後的執照為主，1,868 筆樓層為 0（未填）。資料集註明「僅供參考，不做任何證明之依據」。")
+S("dataset", "Global Wind Atlas 100 m 年平均風速、風功率密度（GWA 3.x／4）", "丹麥科技大學 DTU Wind 與世界銀行 ESMAP",
+  "https://globalwindatlas.info", "2026-12-06 擷取", "CC BY 4.0（energydata.info 資料集「Taiwan - Wind Speed and Wind Power Potential Maps」授權欄）",
+  f"{WM}：風能資源圖層（已轉成靜態檔 wind/）", "partial",
+  "官方國家 GeoTIFF 下載不提供臺灣（/api/gdal/country/geojson?areaId=TWN 回 Country not found，國家檔 CDN 回 403），自訂範圍下載回 HTTP 502；改從網頁版地圖使用的圖磚伺服器（tiles-stag.ramtt.xyz，staging，無公開文件）抓 z9 浮點圖磚 70 張轉檔，數值與網頁版相同來源",
+  "官方下載不提供臺灣；圖磚伺服器為 staging", "需要更新時重跑 tools/build_wind.py；若圖磚伺服器改網址，需重新從 GWA 網頁程式找出新網址",
+  name_en="Global Wind Atlas 100 m mean wind speed and power density", org_en="DTU Wind and World Bank ESMAP",
+  used_en="Wind map: wind resource layer (converted to static files in wind/)")
+S("dataset", "全台模擬風速資料（風能模擬數據地理資訊）", "經濟部能源署", f"{DG}25547", "2026-06-22 更新", GOV1,
+  f"{WM}：未採用（候選資料）", "fail",
+  "data.gov.tw API：資料集 25547 名稱相符、授權代碼 1；下載網址 www.moeaea.gov.tw 在雲端環境被 Cloudflare 擋下（HTTP 403），內容與精度未能確認",
+  "HTTP 403（Cloudflare）", "由使用者以瀏覽器下載 CSV 後再評估是否取代 Global Wind Atlas",
+  name_en="Simulated wind speed for Taiwan (Energy Administration)", org_en="Energy Administration, MOEA",
+  used_en="Wind map: not used (candidate)")
 dg("dataset", 32504, "溫泉露頭調查資料", "經濟部地質調查及礦業管理中心", "2025-06-20 更新", f"{G}：溫泉露頭",
    "Geothermal map: hot spring outcrops", "Hot spring outcrop survey", "GSMMA")
 S("dataset", "西南海域地熱流探測調查（93～96、97～100、101～104 年度）", "經濟部地質調查及礦業管理中心",
@@ -392,10 +427,10 @@ S("user", "都市計畫統一圖例、非都市土地編定原則表、104 年�
 
 # ---------------- 程式庫 ----------------
 for name, ver, lic, url, used in [
-    ("Leaflet", "1.9.4", "BSD-2-Clause", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", f"{A}、{G}"),
+    ("Leaflet", "1.9.4", "BSD-2-Clause", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", f"{A}、{G}、{WM}"),
     ("Leaflet.markercluster", "1.5.3", "MIT", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js", A),
-    ("MapLibre GL JS", "4.7.1", "BSD-3-Clause", "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js", f"{A}、{G}"),
-    ("maplibre-gl-leaflet", "0.0.22", "ISC", "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js", f"{A}、{G}"),
+    ("MapLibre GL JS", "4.7.1", "BSD-3-Clause", "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js", f"{A}、{G}、{WM}"),
+    ("maplibre-gl-leaflet", "0.0.22", "ISC", "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js", f"{A}、{G}、{WM}"),
     ("maplibre-contour", "0.1.0", "BSD-3-Clause", "https://unpkg.com/maplibre-contour@0.1.0/dist/index.min.js", G),
     ("TopoJSON", "3.0.2", "BSD-3-Clause", "https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js", A),
     ("taiwan-atlas（鄉鎮、村里界 1:10,000 轉檔）", "2021.9.20", "MIT", "https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/towns-10t.json", f"{A}、{G}"),
@@ -404,13 +439,13 @@ for name, ver, lic, url, used in [
     ("SheetJS（xlsx）", "0.18.5", "Apache-2.0", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", f"{A}、{G}"),
     ("Chart.js", "4.4.1", "MIT", "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js", R),
     ("@anthropic-ai/sdk", "1.3.0", "Apache-2.0", "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.3.0/+esm", f"{A}、{G}（對話功能）"),
-    ("Google Fonts：Noto Sans TC、Noto Serif TC、IBM Plex Mono", "", "SIL Open Font License 1.1（未逐一核對字型頁）", "https://fonts.googleapis.com/css2?family=Noto+Sans+TC", f"{I}、{A}、{G}、{R}"),
+    ("Google Fonts：Noto Sans TC、Noto Serif TC、IBM Plex Mono", "", "SIL Open Font License 1.1（未逐一核對字型頁）", "https://fonts.googleapis.com/css2?family=Noto+Sans+TC", f"{I}、{A}、{G}、{R}、{WM}"),
 ]:
     S("lib", f"{name} {ver}".strip(), "", url, "", lic, used, "ok",
       "CDN HTTP 200" + ("；授權取自套件 package.json" if "Google" not in name else ""), used_en=used)
 
 # 用途英文：沒寫的就沿用中文
-EN_MAP = {A: "Architecture map", G: "Geothermal map", I: "Home page", R: "Resource assessment"}
+EN_MAP = {A: "Architecture map", G: "Geothermal map", I: "Home page", R: "Resource assessment", WM: "Wind & buildings map"}
 for i, s in enumerate(SRC, 1):
     s["id"] = f"S{i:03d}"
     if s["used_en"] == s["used"]:

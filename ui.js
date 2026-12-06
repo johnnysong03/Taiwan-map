@@ -287,7 +287,8 @@ window.fetch=(u,...a)=>{ const p=of(u,...a); const s=String(u?.url||u);
 // ---------- F：浮動圖例（只列目前開啟的圖層；內容取自各區塊的圖例，不含來源說明） ----------
 (()=>{
 const SRC=[["#geolegend","調查地區","Survey area"],["#welllegend","井","Wells"],["#sitelegend","現有地熱案場","Geothermal projects"],["#landlegend","土地與保護區","Land & protected areas"],
-  ["#lxlegend","土地圖層","Land layers"],["#qkpanel .qleg","地震目錄","Earthquakes"],["#fdpanel .qleg","台電饋線","Taipower feeders"],["#envlegend","環境資料","Environment"],["#zonelegend","土地使用分區","Land-use zoning"]];
+  ["#lxlegend","土地圖層","Land layers"],["#qkpanel .qleg","地震目錄","Earthquakes"],["#fdpanel .qleg","台電饋線","Taipower feeders"],["#envlegend","環境資料","Environment"],["#zonelegend","土地使用分區","Land-use zoning"],
+  ["#gwaleg","風能資源","Wind resource"],["#cwaleg","即時風場","Live wind"],["#flowleg","風場流線","Wind flow"],["#bldleg","建物樓層","Building floors"]];
 const KEY="ui-legend-open";
 let open; try{ open=localStorage.getItem(KEY); }catch(e){} open=open==null?!MOBILE.matches:open==="1";
 const ctl=L.control({position:"topleft"}); let box,body,head;
@@ -297,7 +298,7 @@ ctl.onAdd=()=>{ box=L.DomUtil.create("div","uileg"); box.hidden=true;
   head.onclick=()=>{ open=!open; body.hidden=!open; head.setAttribute("aria-expanded",open); try{localStorage.setItem(KEY,open?"1":"0");}catch(e){} };
   L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box); return box; };
 ctl.addTo(map);
-const vis=el=>{ if(!el||el.hidden||!el.textContent.trim()) return false; const pn=el.closest("#qkpanel,#fdpanel"); return !(pn&&pn.hidden); };
+const vis=el=>{ if(!el||el.hidden||!el.textContent.trim()) return false; const pn=el.closest("#qkpanel,#fdpanel,#gwapanel,#cwapanel,#flowpanel"); return !(pn&&pn.hidden); };
 function build(){
   const parts=[];
   SRC.forEach(([sel,zh,en])=>{ const els=[...document.querySelectorAll(sel)].filter(vis); if(!els.length) return;
@@ -311,7 +312,7 @@ function build(){
 }
 let t=0; const later=()=>{ clearTimeout(t); t=setTimeout(build,150); };
 const mo=new MutationObserver(later);
-const watch=()=>SRC.forEach(([sel])=>{ const el=document.querySelector(sel); if(el&&!el._uiw){ el._uiw=1; mo.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); const pn=el.closest("#qkpanel,#fdpanel"); if(pn&&!pn._uiw){ pn._uiw=1; mo.observe(pn,{attributes:true,attributeFilter:["hidden"]}); } } });
+const watch=()=>SRC.forEach(([sel])=>{ const el=document.querySelector(sel); if(el&&!el._uiw){ el._uiw=1; mo.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]}); const pn=el.closest("#qkpanel,#fdpanel,#gwapanel,#cwapanel,#flowpanel"); if(pn&&!pn._uiw){ pn._uiw=1; mo.observe(pn,{attributes:true,attributeFilter:["hidden"]}); } } });
 document.addEventListener("change",()=>{ watch(); later(); },true);
 watch(); build();
 })();

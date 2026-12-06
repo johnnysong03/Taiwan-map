@@ -1,11 +1,11 @@
 {
  "meta": {
   "checked": "2026-11-12",
-  "total": 116,
+  "total": 122,
   "count": {
-   "ok": 92,
-   "partial": 7,
-   "fail": 11,
+   "ok": 94,
+   "partial": 10,
+   "fail": 12,
    "user": 6
   },
   "cats": [
@@ -160,8 +160,8 @@
    "url": "https://wmts.nlsc.gov.tw/wmts",
    "date": "即時圖磚；圖磚未標示更新日期",
    "license": "未能確認（同上）",
-   "used": "建築地圖：分棟建物框",
-   "used_en": "Architecture map: building footprints",
+   "used": "建築地圖：分棟建物框；風能與建物地圖：分棟建物框（全臺）",
+   "used_en": "Architecture and wind maps: building footprints",
    "status": "ok",
    "check": "WMTS GetCapabilities 內有此圖層代碼，標題相符",
    "fail": "",
@@ -438,6 +438,63 @@
   },
   {
    "cat": "api",
+   "name": "中央氣象署開放資料平臺 自動氣象站-氣象觀測資料（O-A0001-001，逐時）",
+   "name_en": "CWA open data: automatic weather station observations (O-A0001-001, hourly)",
+   "org": "交通部中央氣象署",
+   "org_en": "Central Weather Administration (CWA)",
+   "url": "https://data.gov.tw/dataset/9176",
+   "date": "逐時更新；網站開啟圖層時即時查詢",
+   "license": "政府資料開放授權條款第1版",
+   "used": "風能與建物地圖：測站即時風向風速、流線動畫備援",
+   "used_en": "Wind map: live station wind, fallback for the flow animation",
+   "status": "ok",
+   "check": "data.gov.tw API：資料集 9176「氣象觀測站-全測站逐時氣象資料」授權代碼 1；以該頁公開列出的共用授權碼查詢 O-A0001-001 回 HTTP 200、876 站、Access-Control-Allow-Origin: *",
+   "fail": "",
+   "suggest": "",
+   "note": "網站預設使用 data.gov.tw 資料集頁面公開列出的共用授權碼（rdec-key-123-45678-011121314），不是私人金鑰；若失效，使用者可改存自己的授權碼。共用授權碼的使用量上限未能確認。",
+   "cite": "",
+   "id": "S020"
+  },
+  {
+   "cat": "api",
+   "name": "Open-Meteo 預報 API（目前 10 m 風速、風向）",
+   "name_en": "Open-Meteo forecast API (current 10 m wind)",
+   "org": "Open-Meteo",
+   "org_en": "Open-Meteo",
+   "url": "https://open-meteo.com/en/docs",
+   "date": "即時查詢",
+   "license": "資料 CC BY 4.0；免費 API 限非商業使用（依官網說明）",
+   "used": "風能與建物地圖：風場流線動畫（0.5° 網格）",
+   "used_en": "Wind map: animated wind flow (0.5° grid)",
+   "status": "partial",
+   "check": "api.open-meteo.com 回 HTTP 429「Daily API request limit exceeded」，回應帶 Access-Control-Allow-Origin: *；雲端環境的共用 IP 當天額度已用完，實際資料內容未能確認",
+   "fail": "HTTP 429（雲端環境共用 IP 超過每日額度）",
+   "suggest": "在一般網路開流線動畫確認；失敗時網站自動改用氣象署測站內插",
+   "note": "",
+   "cite": "",
+   "id": "S021"
+  },
+  {
+   "cat": "api",
+   "name": "OpenStreetMap 建物樓層與高度（Overpass API：building:levels、height）",
+   "name_en": "OpenStreetMap building floors and height via Overpass API",
+   "org": "OpenStreetMap 貢獻者；Overpass API 各公開伺服器",
+   "org_en": "OpenStreetMap contributors; public Overpass servers",
+   "url": "https://overpass-api.de/api/interpreter",
+   "date": "即時查詢",
+   "license": "OpenStreetMap 資料採 ODbL 1.0",
+   "used": "風能與建物地圖：OSM 建物樓層／高度",
+   "used_en": "Wind map: OSM building floors / height",
+   "status": "partial",
+   "check": "overpass-api.de 在雲端環境連線被中斷；overpass.kumi.systems、overpass.private.coffee 有回應且帶 CORS 標頭，但查詢時回伺服器端資料庫錯誤（No such file or directory）。臺灣建物的樓層標註覆蓋率未能確認",
+   "fail": "連線中斷（雲端環境）／鏡像站資料庫錯誤",
+   "suggest": "在一般網路用瀏覽器開圖層確認；圖層會顯示已載入建物中有標註的比例",
+   "note": "",
+   "cite": "",
+   "id": "S022"
+  },
+  {
+   "cat": "api",
    "name": "地熱探勘資訊平臺 開放資料 API（92 組圖層：地質圖、裂隙、線型、剖面、地化、地球物理等）",
    "name_en": "GeoTEX Geothermal Exploration Information Platform open data",
    "org": "經濟部地質調查及礦業管理中心",
@@ -453,7 +510,64 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S020"
+   "id": "S023"
+  },
+  {
+   "cat": "dataset",
+   "name": "臺北市建築執照套繪圖",
+   "name_en": "Taipei building permit outlines",
+   "org": "臺北市建築管理工程處",
+   "org_en": "Taipei City Construction Management Office",
+   "url": "https://data.gov.tw/dataset/151936",
+   "date": "SHP 檔名 taipei_1151005（2026-10-05 版）",
+   "license": "政府資料開放授權條款第1版",
+   "used": "風能與建物地圖：臺北市建物樓層",
+   "used_en": "Wind map: Taipei building floors",
+   "status": "ok",
+   "check": "data.gov.tw API：資料集 151936 名稱「臺北市建築執照套繪圖」相符，授權代碼 1（政府資料開放授權條款第1版）",
+   "fail": "",
+   "suggest": "",
+   "note": "10,052 筆外框（轉檔後 10,051 筆），欄位 bud_floor 樓層、bud_const 構造、budatt_no 執照號；以民國 91 年後的執照為主，1,868 筆樓層為 0（未填）。資料集註明「僅供參考，不做任何證明之依據」。",
+   "cite": "",
+   "id": "S024"
+  },
+  {
+   "cat": "dataset",
+   "name": "Global Wind Atlas 100 m 年平均風速、風功率密度（GWA 3.x／4）",
+   "name_en": "Global Wind Atlas 100 m mean wind speed and power density",
+   "org": "丹麥科技大學 DTU Wind 與世界銀行 ESMAP",
+   "org_en": "DTU Wind and World Bank ESMAP",
+   "url": "https://globalwindatlas.info",
+   "date": "2026-12-06 擷取",
+   "license": "CC BY 4.0（energydata.info 資料集「Taiwan - Wind Speed and Wind Power Potential Maps」授權欄）",
+   "used": "風能與建物地圖：風能資源圖層（已轉成靜態檔 wind/）",
+   "used_en": "Wind map: wind resource layer (converted to static files in wind/)",
+   "status": "partial",
+   "check": "官方國家 GeoTIFF 下載不提供臺灣（/api/gdal/country/geojson?areaId=TWN 回 Country not found，國家檔 CDN 回 403），自訂範圍下載回 HTTP 502；改從網頁版地圖使用的圖磚伺服器（tiles-stag.ramtt.xyz，staging，無公開文件）抓 z9 浮點圖磚 70 張轉檔，數值與網頁版相同來源",
+   "fail": "官方下載不提供臺灣；圖磚伺服器為 staging",
+   "suggest": "需要更新時重跑 tools/build_wind.py；若圖磚伺服器改網址，需重新從 GWA 網頁程式找出新網址",
+   "note": "",
+   "cite": "",
+   "id": "S025"
+  },
+  {
+   "cat": "dataset",
+   "name": "全台模擬風速資料（風能模擬數據地理資訊）",
+   "name_en": "Simulated wind speed for Taiwan (Energy Administration)",
+   "org": "經濟部能源署",
+   "org_en": "Energy Administration, MOEA",
+   "url": "https://data.gov.tw/dataset/25547",
+   "date": "2026-06-22 更新",
+   "license": "政府資料開放授權條款第1版",
+   "used": "風能與建物地圖：未採用（候選資料）",
+   "used_en": "Wind map: not used (candidate)",
+   "status": "fail",
+   "check": "data.gov.tw API：資料集 25547 名稱相符、授權代碼 1；下載網址 www.moeaea.gov.tw 在雲端環境被 Cloudflare 擋下（HTTP 403），內容與精度未能確認",
+   "fail": "HTTP 403（Cloudflare）",
+   "suggest": "由使用者以瀏覽器下載 CSV 後再評估是否取代 Global Wind Atlas",
+   "note": "",
+   "cite": "",
+   "id": "S026"
   },
   {
    "cat": "dataset",
@@ -472,7 +586,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S021"
+   "id": "S027"
   },
   {
    "cat": "dataset",
@@ -491,7 +605,7 @@
    "suggest": "",
    "note": "另見 https://data.gov.tw/dataset/32559、https://data.gov.tw/dataset/61129",
    "cite": "",
-   "id": "S022"
+   "id": "S028"
   },
   {
    "cat": "dataset",
@@ -510,7 +624,7 @@
    "suggest": "",
    "note": "env/volcano.js 原本寫「155680～155701」，其中 155690、155692 不存在，已改成逐段列出",
    "cite": "",
-   "id": "S023"
+   "id": "S029"
   },
   {
    "cat": "dataset",
@@ -529,7 +643,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S024"
+   "id": "S030"
   },
   {
    "cat": "dataset",
@@ -548,7 +662,7 @@
    "suggest": "",
    "note": "另見 https://data.gov.tw/dataset/176528",
    "cite": "",
-   "id": "S025"
+   "id": "S031"
   },
   {
    "cat": "dataset",
@@ -567,7 +681,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S026"
+   "id": "S032"
   },
   {
    "cat": "dataset",
@@ -586,7 +700,7 @@
    "suggest": "",
    "note": "網站英文版原寫「May 2026 edition」，與中文「1151 版」不一致，已改為 edition 1151",
    "cite": "",
-   "id": "S027"
+   "id": "S033"
   },
   {
    "cat": "dataset",
@@ -605,7 +719,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S028"
+   "id": "S034"
   },
   {
    "cat": "dataset",
@@ -624,7 +738,7 @@
    "suggest": "改以國家公園署「國家公園地理資訊圖層彙整」（data.gov.tw 174421）取得最新公告範圍；或在臺灣網路環境確認圖台",
    "note": "",
    "cite": "",
-   "id": "S029"
+   "id": "S035"
   },
   {
    "cat": "dataset",
@@ -643,7 +757,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S030"
+   "id": "S036"
   },
   {
    "cat": "dataset",
@@ -662,7 +776,7 @@
    "suggest": "",
    "note": "官方 SHP 下載點（TGOS）在雲端環境無法下載，改用 taiwan-atlas 套件的 1:10,000 簡化檔",
    "cite": "",
-   "id": "S031"
+   "id": "S037"
   },
   {
    "cat": "dataset",
@@ -681,7 +795,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S032"
+   "id": "S038"
   },
   {
    "cat": "dataset",
@@ -700,7 +814,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S033"
+   "id": "S039"
   },
   {
    "cat": "dataset",
@@ -719,7 +833,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S034"
+   "id": "S040"
   },
   {
    "cat": "dataset",
@@ -738,7 +852,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S035"
+   "id": "S041"
   },
   {
    "cat": "dataset",
@@ -757,7 +871,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S036"
+   "id": "S042"
   },
   {
    "cat": "dataset",
@@ -776,7 +890,7 @@
    "suggest": "",
    "note": "貨櫃裝卸量另見 https://data.gov.tw/dataset/8368（臺灣地區國際商港貨櫃裝卸量，名稱相符）",
    "cite": "",
-   "id": "S037"
+   "id": "S043"
   },
   {
    "cat": "dataset",
@@ -795,7 +909,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S038"
+   "id": "S044"
   },
   {
    "cat": "dataset",
@@ -814,7 +928,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S039"
+   "id": "S045"
   },
   {
    "cat": "dataset",
@@ -833,7 +947,7 @@
    "suggest": "",
    "note": "另見 https://data.gov.tw/dataset/13145、https://data.gov.tw/dataset/9656",
    "cite": "",
-   "id": "S040"
+   "id": "S046"
   },
   {
    "cat": "dataset",
@@ -852,7 +966,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S041"
+   "id": "S047"
   },
   {
    "cat": "dataset",
@@ -871,7 +985,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S042"
+   "id": "S048"
   },
   {
    "cat": "dataset",
@@ -890,7 +1004,7 @@
    "suggest": "在臺灣網路環境下載後放進 tools 處理；資料集頁 data.gov.tw/dataset/161874 可正常開啟",
    "note": "",
    "cite": "",
-   "id": "S043"
+   "id": "S049"
   },
   {
    "cat": "dataset",
@@ -909,7 +1023,7 @@
    "suggest": "",
    "note": "網站原寫「內政部」，依資料集提供機關（nlma.gov.tw）改為「內政部國土管理署」",
    "cite": "",
-   "id": "S044"
+   "id": "S050"
   },
   {
    "cat": "dataset",
@@ -928,7 +1042,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S045"
+   "id": "S051"
   },
   {
    "cat": "dataset",
@@ -947,7 +1061,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S046"
+   "id": "S052"
   },
   {
    "cat": "dataset",
@@ -966,7 +1080,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S047"
+   "id": "S053"
   },
   {
    "cat": "dataset",
@@ -985,7 +1099,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S048"
+   "id": "S054"
   },
   {
    "cat": "dataset",
@@ -1004,7 +1118,7 @@
    "suggest": "到 data.taipei 查出資料集頁網址後補上",
    "note": "",
    "cite": "",
-   "id": "S049"
+   "id": "S055"
   },
   {
    "cat": "dataset",
@@ -1023,7 +1137,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S050"
+   "id": "S056"
   },
   {
    "cat": "dataset",
@@ -1042,7 +1156,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S051"
+   "id": "S057"
   },
   {
    "cat": "dataset",
@@ -1061,7 +1175,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S052"
+   "id": "S058"
   },
   {
    "cat": "dataset",
@@ -1080,7 +1194,7 @@
    "suggest": "這是地熱探勘資訊平臺資料本身附帶的出處欄位，網站沒有直接連過去；保留原文即可，不必修改",
    "note": "",
    "cite": "",
-   "id": "S053"
+   "id": "S059"
   },
   {
    "cat": "dataset",
@@ -1099,7 +1213,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S054"
+   "id": "S060"
   },
   {
    "cat": "dataset",
@@ -1118,7 +1232,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S055"
+   "id": "S061"
   },
   {
    "cat": "doc",
@@ -1137,7 +1251,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S056"
+   "id": "S062"
   },
   {
    "cat": "doc",
@@ -1156,7 +1270,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S057"
+   "id": "S063"
   },
   {
    "cat": "doc",
@@ -1175,7 +1289,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S058"
+   "id": "S064"
   },
   {
    "cat": "doc",
@@ -1194,7 +1308,7 @@
    "suggest": "補上 PDF 的確切網址（例如 www.nlma.gov.tw/uploads/files/… ），在臺灣網路環境確認",
    "note": "",
    "cite": "",
-   "id": "S059"
+   "id": "S065"
   },
   {
    "cat": "doc",
@@ -1213,7 +1327,7 @@
    "suggest": "到原民會網站或行政院公報查函號原文後補連結",
    "note": "",
    "cite": "",
-   "id": "S060"
+   "id": "S066"
   },
   {
    "cat": "doc",
@@ -1232,7 +1346,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S061"
+   "id": "S067"
   },
   {
    "cat": "doc",
@@ -1251,7 +1365,7 @@
    "suggest": "在臺灣網路環境用瀏覽器確認連結；網址本身是官方首頁，通常不用改",
    "note": "",
    "cite": "",
-   "id": "S062"
+   "id": "S068"
   },
   {
    "cat": "doc",
@@ -1270,7 +1384,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S063"
+   "id": "S069"
   },
   {
    "cat": "doc",
@@ -1289,7 +1403,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S064"
+   "id": "S070"
   },
   {
    "cat": "doc",
@@ -1308,7 +1422,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S065"
+   "id": "S071"
   },
   {
    "cat": "doc",
@@ -1327,7 +1441,7 @@
    "suggest": "在臺灣網路環境用瀏覽器確認內容；若頁面已移除就刪掉這個連結",
    "note": "",
    "cite": "",
-   "id": "S066"
+   "id": "S072"
   },
   {
    "cat": "doc",
@@ -1346,7 +1460,7 @@
    "suggest": "在臺灣網路環境確認 FL003673 對應的法規名稱",
    "note": "",
    "cite": "",
-   "id": "S067"
+   "id": "S073"
   },
   {
    "cat": "lit",
@@ -1365,7 +1479,7 @@
    "suggest": "",
    "note": "",
    "cite": "muffler1978",
-   "id": "S068"
+   "id": "S074"
   },
   {
    "cat": "lit",
@@ -1384,7 +1498,7 @@
    "suggest": "",
    "note": "",
    "cite": "muffler1979",
-   "id": "S069"
+   "id": "S075"
   },
   {
    "cat": "lit",
@@ -1403,7 +1517,7 @@
    "suggest": "",
    "note": "",
    "cite": "williams2008",
-   "id": "S070"
+   "id": "S076"
   },
   {
    "cat": "lit",
@@ -1422,7 +1536,7 @@
    "suggest": "",
    "note": "",
    "cite": "garg2015",
-   "id": "S071"
+   "id": "S077"
   },
   {
    "cat": "lit",
@@ -1441,7 +1555,7 @@
    "suggest": "",
    "note": "",
    "cite": "zarrouk2014",
-   "id": "S072"
+   "id": "S078"
   },
   {
    "cat": "lit",
@@ -1460,7 +1574,7 @@
    "suggest": "取得全文核對頁碼與內容",
    "note": "",
    "cite": "wilmarth2015",
-   "id": "S073"
+   "id": "S079"
   },
   {
    "cat": "lit",
@@ -1479,7 +1593,7 @@
    "suggest": "",
    "note": "",
    "cite": "mit2006",
-   "id": "S074"
+   "id": "S080"
   },
   {
    "cat": "lit",
@@ -1498,7 +1612,7 @@
    "suggest": "取得全文核對頁碼與內容",
    "note": "",
    "cite": "sanyal2005",
-   "id": "S075"
+   "id": "S081"
   },
   {
    "cat": "lit",
@@ -1517,7 +1631,7 @@
    "suggest": "",
    "note": "",
    "cite": "beckers2022",
-   "id": "S076"
+   "id": "S082"
   },
   {
    "cat": "lit",
@@ -1536,7 +1650,7 @@
    "suggest": "",
    "note": "",
    "cite": "malek2022",
-   "id": "S077"
+   "id": "S083"
   },
   {
    "cat": "lit",
@@ -1555,7 +1669,7 @@
    "suggest": "取得 GRC 圖書館原文後再決定是否引用",
    "note": "",
    "cite": "sanyal_sarmiento2005",
-   "id": "S078"
+   "id": "S084"
   },
   {
    "cat": "news",
@@ -1574,7 +1688,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S079"
+   "id": "S085"
   },
   {
    "cat": "news",
@@ -1593,7 +1707,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S080"
+   "id": "S086"
   },
   {
    "cat": "news",
@@ -1612,7 +1726,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S081"
+   "id": "S087"
   },
   {
    "cat": "news",
@@ -1631,7 +1745,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S082"
+   "id": "S088"
   },
   {
    "cat": "news",
@@ -1650,7 +1764,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S083"
+   "id": "S089"
   },
   {
    "cat": "news",
@@ -1669,7 +1783,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S084"
+   "id": "S090"
   },
   {
    "cat": "news",
@@ -1688,7 +1802,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S085"
+   "id": "S091"
   },
   {
    "cat": "news",
@@ -1707,7 +1821,7 @@
    "suggest": "用瀏覽器開啟確認標題與內容；確認不到就換成其他可查證的報導",
    "note": "",
    "cite": "",
-   "id": "S086"
+   "id": "S092"
   },
   {
    "cat": "news",
@@ -1726,7 +1840,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S087"
+   "id": "S093"
   },
   {
    "cat": "news",
@@ -1745,7 +1859,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S088"
+   "id": "S094"
   },
   {
    "cat": "news",
@@ -1764,7 +1878,7 @@
    "suggest": "用瀏覽器開啟確認標題後補進清單",
    "note": "",
    "cite": "",
-   "id": "S089"
+   "id": "S095"
   },
   {
    "cat": "news",
@@ -1783,7 +1897,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S090"
+   "id": "S096"
   },
   {
    "cat": "news",
@@ -1802,7 +1916,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S091"
+   "id": "S097"
   },
   {
    "cat": "news",
@@ -1821,7 +1935,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S092"
+   "id": "S098"
   },
   {
    "cat": "news",
@@ -1840,7 +1954,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S093"
+   "id": "S099"
   },
   {
    "cat": "user",
@@ -1859,7 +1973,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S094"
+   "id": "S100"
   },
   {
    "cat": "user",
@@ -1878,7 +1992,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S095"
+   "id": "S101"
   },
   {
    "cat": "user",
@@ -1897,7 +2011,7 @@
    "suggest": "向中油或使用者確認報告現在的網址；找不到就在網站上註明連結失效",
    "note": "",
    "cite": "",
-   "id": "S096"
+   "id": "S102"
   },
   {
    "cat": "user",
@@ -1916,7 +2030,7 @@
    "suggest": "同上",
    "note": "",
    "cite": "",
-   "id": "S097"
+   "id": "S103"
   },
   {
    "cat": "user",
@@ -1935,7 +2049,7 @@
    "suggest": "逐筆補上出處（建築師事務所、官方介紹或文化資產網）",
    "note": "",
    "cite": "",
-   "id": "S098"
+   "id": "S104"
   },
   {
    "cat": "user",
@@ -1954,7 +2068,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S099"
+   "id": "S105"
   },
   {
    "cat": "user",
@@ -1973,7 +2087,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S100"
+   "id": "S106"
   },
   {
    "cat": "user",
@@ -1992,7 +2106,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S101"
+   "id": "S107"
   },
   {
    "cat": "user",
@@ -2011,7 +2125,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S102"
+   "id": "S108"
   },
   {
    "cat": "user",
@@ -2030,7 +2144,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S103"
+   "id": "S109"
   },
   {
    "cat": "lib",
@@ -2041,15 +2155,15 @@
    "url": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
    "date": "",
    "license": "BSD-2-Clause",
-   "used": "建築地圖、地熱地圖",
-   "used_en": "Architecture map, Geothermal map",
+   "used": "建築地圖、地熱地圖、風能與建物地圖",
+   "used_en": "Architecture map, Geothermal map, Wind & buildings map",
    "status": "ok",
    "check": "CDN HTTP 200；授權取自套件 package.json",
    "fail": "",
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S104"
+   "id": "S110"
   },
   {
    "cat": "lib",
@@ -2068,7 +2182,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S105"
+   "id": "S111"
   },
   {
    "cat": "lib",
@@ -2079,15 +2193,15 @@
    "url": "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js",
    "date": "",
    "license": "BSD-3-Clause",
-   "used": "建築地圖、地熱地圖",
-   "used_en": "Architecture map, Geothermal map",
+   "used": "建築地圖、地熱地圖、風能與建物地圖",
+   "used_en": "Architecture map, Geothermal map, Wind & buildings map",
    "status": "ok",
    "check": "CDN HTTP 200；授權取自套件 package.json",
    "fail": "",
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S106"
+   "id": "S112"
   },
   {
    "cat": "lib",
@@ -2098,15 +2212,15 @@
    "url": "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js",
    "date": "",
    "license": "ISC",
-   "used": "建築地圖、地熱地圖",
-   "used_en": "Architecture map, Geothermal map",
+   "used": "建築地圖、地熱地圖、風能與建物地圖",
+   "used_en": "Architecture map, Geothermal map, Wind & buildings map",
    "status": "ok",
    "check": "CDN HTTP 200；授權取自套件 package.json",
    "fail": "",
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S107"
+   "id": "S113"
   },
   {
    "cat": "lib",
@@ -2125,7 +2239,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S108"
+   "id": "S114"
   },
   {
    "cat": "lib",
@@ -2144,7 +2258,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S109"
+   "id": "S115"
   },
   {
    "cat": "lib",
@@ -2163,7 +2277,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S110"
+   "id": "S116"
   },
   {
    "cat": "lib",
@@ -2182,7 +2296,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S111"
+   "id": "S117"
   },
   {
    "cat": "lib",
@@ -2201,7 +2315,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S112"
+   "id": "S118"
   },
   {
    "cat": "lib",
@@ -2220,7 +2334,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S113"
+   "id": "S119"
   },
   {
    "cat": "lib",
@@ -2239,7 +2353,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S114"
+   "id": "S120"
   },
   {
    "cat": "lib",
@@ -2258,7 +2372,7 @@
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S115"
+   "id": "S121"
   },
   {
    "cat": "lib",
@@ -2269,15 +2383,15 @@
    "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC",
    "date": "",
    "license": "SIL Open Font License 1.1（未逐一核對字型頁）",
-   "used": "首頁、建築地圖、地熱地圖、地熱資源量評估頁",
-   "used_en": "Home page, Architecture map, Geothermal map, Resource assessment",
+   "used": "首頁、建築地圖、地熱地圖、地熱資源量評估頁、風能與建物地圖",
+   "used_en": "Home page, Architecture map, Geothermal map, Resource assessment, Wind & buildings map",
    "status": "ok",
    "check": "CDN HTTP 200",
    "fail": "",
    "suggest": "",
    "note": "",
    "cite": "",
-   "id": "S116"
+   "id": "S122"
   }
  ]
 }

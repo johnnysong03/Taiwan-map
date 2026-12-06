@@ -1979,7 +1979,7 @@ kbtn.onclick=()=>{
     return `<Folder><name>${kx(L2(x.zh,x.en))}</name><description>${kx((SRC[x.src||x.k]||"").replace(/<[^>]+>/g,""))}</description><Style id="s_${x.k}"><LineStyle><color>${kc(st.color==="#fff"?st.fillColor:st.color)}</color><width>1.5</width></LineStyle><PolyStyle><color>55${kc(st.fillColor).slice(2)}</color></PolyStyle></Style>\n${pm.join("\n")}</Folder>`;});
   if(!fold.length) return;
   const kml=`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${kx(document.title)} 土地圖層</name>\n${fold.join("\n")}\n</Document></kml>`;
-  const u=URL.createObjectURL(new Blob([kml],{type:"application/vnd.google-earth.kml+xml"})), a=document.createElement("a"); a.href=u; a.download=`${APP==="geo"?"taiwan-geothermal":"taiwan-architecture"}_land.kml`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000);
+  const u=URL.createObjectURL(new Blob([kml],{type:"application/vnd.google-earth.kml+xml"})), a=document.createElement("a"); a.href=u; a.download=`${({geo:"taiwan-geothermal",wind:"taiwan-wind"})[APP]||"taiwan-architecture"}_land.kml`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000);
 };
 const _leg=legend; legend=function(msg){_leg(msg); kbtn.hidden=!LX.some(x=>on[x.k]);};
 ov.addEventListener("change",()=>setTimeout(()=>{ if(luiOver&&map.hasLayer(luiOver)) loadLUI().then(()=>legend()).catch(()=>{}); else legend(); },0));
@@ -2515,6 +2515,7 @@ try{ CHAT.key=localStorage.getItem(CHAT_KEY_STORE)||""; }catch(e){}
 const chatSystem=()=>[
   APP==="arch"
     ? "你是「臺灣建築地圖」網站裡的助理。這個網站用 Leaflet 顯示臺灣的建築作品、古蹟與歷史建築、地號查詢（地段、臺北市公有地、土地使用分區），底圖與圖資來自內政部國土測繪中心。"
+    : APP==="wind" ? "你是「臺灣風能與建物地圖」網站裡的助理。這個網站用 Leaflet 顯示 Global Wind Atlas 的 100 m 年平均風速與風功率密度、中央氣象署自動氣象站的即時風向風速與風場流線，以及建物樓層（臺北市建築執照套繪圖、OpenStreetMap、國土測繪中心分棟建物框），底圖來自內政部國土測繪中心。"
     : "你是「臺灣地熱地圖」網站裡的助理。這個網站用 Leaflet 顯示經濟部地質調查及礦業管理中心地熱探勘資訊平臺的開放資料（調查區、鑽井、地溫計、水質、地質圖等），底圖與圖資來自內政部國土測繪中心。",
   "每則使用者訊息前面會附上〔目前地圖狀態〕，那是網頁自動帶入的畫面資訊，請拿來理解使用者在問哪裡，不要整段複述。",
   "回答時：法規、數據、網址、人名沒有把握就直接說不確定，不要編造；土地使用分區、權屬等以主管機關文件為準時要提醒。",
@@ -2634,7 +2635,7 @@ function buildChatPane(){
   } else {
     // 地熱地圖原本沒有分頁：加一列「地熱資料／Claude」
     const tabs=document.createElement("div"); tabs.className="tabs"; tabs.setAttribute("role","tablist");
-    tabs.innerHTML=`<button type="button" role="tab" id="tabG" aria-selected="true">${L2("地熱資料","Geothermal data")}</button><button type="button" role="tab" id="tabC" aria-selected="false">Claude</button>`;
+    tabs.innerHTML=`<button type="button" role="tab" id="tabG" aria-selected="true">${APP==="wind"?L2("風能與建物","Wind & buildings"):L2("地熱資料","Geothermal data")}</button><button type="button" role="tab" id="tabC" aria-selected="false">Claude</button>`;
     const gp=document.querySelector("#side .geopane"); gp.parentNode.insertBefore(tabs,gp);
     const set=c=>{ $c("tabG").setAttribute("aria-selected",!c); $c("tabC").setAttribute("aria-selected",c); gp.hidden=c; pane.hidden=!c; if(c) sheet("full"); };
     $c("tabG").onclick=()=>set(false); $c("tabC").onclick=()=>set(true);
@@ -2779,7 +2780,7 @@ function buildChatPane(){
       console.error(err); setTimeout(()=>busy.hidden=true,4000); return; }
     const out=compose(shot,nb,o);
     out.toBlob(blob=>{ const u=URL.createObjectURL(blob), a=document.createElement("a"), d=new Date(), p=n=>String(n).padStart(2,"0");
-      a.href=u; a.download=`${APP==="geo"?"taiwan-geothermal":"taiwan-architecture"}_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}_${o.f}x.png`;
+      a.href=u; a.download=`${({geo:"taiwan-geothermal",wind:"taiwan-wind"})[APP]||"taiwan-architecture"}_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}_${o.f}x.png`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000); busy.hidden=true; },"image/png");
   }
 
